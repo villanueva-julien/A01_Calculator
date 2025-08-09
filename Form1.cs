@@ -1,0 +1,248 @@
+namespace A01_Calculator
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private int originalWidth;
+        private bool isNewEntry = false;
+        string operation = "";
+        double firstNumber = 0;
+
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            this.Width = 255;
+            originalWidth = this.Width;
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Load_Key(object sender, EventArgs e)
+        {
+            Button btn = (Button)sender;
+
+            if (isNewEntry)
+            {
+                textDisplay.Text = "";
+                isNewEntry = false;
+            }
+            if (textDisplay.Text == "0" && btn.Text != ".")
+            {
+                textDisplay.Text = "";
+
+            }
+
+
+            int dotCount = textDisplay.Text.Count(c => c == '.');
+            if (dotCount >= 1)
+            {
+                if (btn.Text != ".")
+                {
+                    textDisplay.Text += btn.Text;
+                    textEquation.Text += btn.Text;
+                }
+            }
+            else if (textDisplay.Text == "" && btn.Text == ".")
+            {
+                textDisplay.Text = "0.";
+                textEquation.Text = "0.";
+            }
+            else
+            {
+                textDisplay.Text += btn.Text;
+                if (textDisplay.Text.Contains(".."))
+                {
+                    textDisplay.Text = textDisplay.Text.Replace("..", ".");
+                }
+                textEquation.Text += btn.Text;
+            }
+        }
+
+
+
+        private void btn1_Click(object sender, EventArgs e)
+        {
+            Load_Key(sender, e);
+
+
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnSettings_Click(object sender, EventArgs e)
+        {
+            if (this.Width >= 370)
+            {
+                this.Width = originalWidth;
+            }
+            else
+            {
+                this.Width = 370;
+
+            }
+        }
+
+        private void btn0_Click(object sender, EventArgs e)
+        {
+            Load_Key(sender, e);
+        }
+
+        private void btn2_Click(object sender, EventArgs e)
+        {
+            Load_Key(sender, e);
+        }
+
+        private void btn3_Click(object sender, EventArgs e)
+        {
+            Load_Key(sender, e);
+        }
+
+        private void btn4_Click(object sender, EventArgs e)
+        {
+            Load_Key(sender, e);
+        }
+
+        private void btn5_Click(object sender, EventArgs e)
+        {
+            Load_Key(sender, e);
+        }
+
+        private void btn6_Click(object sender, EventArgs e)
+        {
+            Load_Key(sender, e);
+        }
+
+        private void btn7_Click(object sender, EventArgs e)
+        {
+            Load_Key(sender, e);
+        }
+
+        private void btn8_Click(object sender, EventArgs e)
+        {
+            Load_Key(sender, e);
+        }
+
+        private void btn9_Click(object sender, EventArgs e)
+        {
+            Load_Key(sender, e);
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            this.textDisplay.Clear();
+            this.textEquation.Clear();
+        }
+
+        private void btnDot_Click(object sender, EventArgs e)
+        {
+            Load_Key(sender, e);
+        }
+
+        private void Operator(object sender, EventArgs e)
+        {
+            Button btn = (Button)sender;
+
+            if (double.TryParse(textDisplay.Text, out firstNumber))
+            {
+                operation = btn.Text;
+                isNewEntry = true;
+
+                textEquation.Text = firstNumber.ToString() + " " + operation + " ";
+
+            }
+        }
+
+        private void btnplus_Click(object sender, EventArgs e)
+        {
+            Operator(sender, e);
+        }
+
+        private void btnMinus_Click(object sender, EventArgs e)
+        {
+            Operator(sender, e);
+        }
+
+        private void btnDivide_Click(object sender, EventArgs e)
+        {
+            Operator(sender, e);
+        }
+
+        private void btnMultiply_Click(object sender, EventArgs e)
+        {
+            Operator(sender, e);
+        }
+
+        private void total()
+        {
+            double secondNumber;
+            double result = 0;
+
+            if (!double.TryParse(textDisplay.Text, out secondNumber))
+                return;
+            if (operation == "+")
+            {
+                result = firstNumber + secondNumber;
+
+            }
+            else if (operation == "-")
+            {
+                result = firstNumber - secondNumber;
+
+            }
+            else if (operation == "*")
+            {
+                result = firstNumber * secondNumber;
+
+            }
+            else if (operation == "/")
+            {
+                if (secondNumber == 0)
+                {
+                    MessageBox.Show("Cannot divide by zero");
+
+                }
+                result = firstNumber / secondNumber;
+            }
+            textDisplay.Text = result.ToString();
+            textEquation.Text += "=" + result.ToString();
+            isNewEntry = true;
+        }
+
+        private void btnEqual_Click(object sender, EventArgs e)
+        {
+            total();
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            textDisplay.Text = "0";
+            textEquation.Text = "";
+            isNewEntry = true;
+        }
+
+        private void btnErase_Click(object sender, EventArgs e)
+        {
+            if (textDisplay.Text.Length > 0)
+            {
+                textDisplay.Text = textDisplay.Text.Substring(0, textDisplay.Text.Length - 1);
+
+                if (textEquation.Text.Length > 0)
+                {
+                    textEquation.Text = textEquation.Text.Substring(0, textEquation.Text.Length - 1);
+                    
+                }
+            }
+        }
+    }
+}
