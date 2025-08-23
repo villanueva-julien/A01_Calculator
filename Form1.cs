@@ -1,3 +1,6 @@
+using System.Data.OleDb;
+using System.Text;
+
 namespace A01_Calculator
 {
     public partial class Form1 : Form
@@ -12,11 +15,14 @@ namespace A01_Calculator
         string operation = "";
         double firstNumber = 0;
 
+        string dbPath = @"C:\LOCALDB\Calculator.accdb";
+
 
         private void Form1_Load(object sender, EventArgs e)
         {
             this.Width = 255;
             originalWidth = this.Width;
+            DisplayDBToTB();
 
         }
 
@@ -222,6 +228,60 @@ namespace A01_Calculator
         private void btnEqual_Click(object sender, EventArgs e)
         {
             total();
+            InsertEquationToDatabase(textEquation.Text);
+            DisplayDBToTB();
+        }
+
+        private void InsertEquationToDatabase(string equationText)
+        {
+            string connStr = $"Provider=Microsoft.ACE.OLEDB.12.0;Data Source={dbPath};";
+            string insertQuery = "INSERT INTO tbl_Calculator_History (Equation) VALUES (@equation)";
+            using (OleDbConnection conn = new OleDbConnection(connStr))
+            {
+                try
+                {
+                    conn.Open();
+                    OleDbCommand insertCmd = new OleDbCommand(insertQuery, conn);
+                    insertCmd.Parameters.AddWithValue("@equation", equationText);
+                    insertCmd.ExecuteNonQuery();
+                    conn.Close();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Insert error: " + ex.Message);
+                }
+            }
+        }
+
+        private void DisplayDBToTB()
+        {
+            string dbPath = @"C:\LOCALDB\Calculator.accdb";
+            string connStr = $"Provider=Microsoft.ACE.OLEDB.12.0;Data Source= {dbPath};";
+            string query = "SELECT Equation FROM tbl_Calculator_History order by ID desc";
+            using (OleDbConnection conn = new OleDbConnection(connStr))
+            {
+                try
+                {
+                    conn.Open();
+                    OleDbCommand cmd = new OleDbCommand(query, conn);
+                    OleDbDataReader reader = cmd.ExecuteReader();
+                    StringBuilder sb = new StringBuilder();
+                    while (reader.Read())
+                    {
+                        string equation = reader["Equation"].ToString();
+                        sb.AppendLine(equation);
+                    }
+                    textHistory.ScrollBars = ScrollBars.Vertical;
+                    textHistory.Text = sb.ToString();
+                    reader.Close();
+                    conn.Close();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error: " + ex.Message);
+
+                }
+            }
         }
 
         private void btnClear_Click(object sender, EventArgs e)
@@ -240,9 +300,14 @@ namespace A01_Calculator
                 if (textEquation.Text.Length > 0)
                 {
                     textEquation.Text = textEquation.Text.Substring(0, textEquation.Text.Length - 1);
-                    
+
                 }
             }
+        }
+
+        private void textHistory_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

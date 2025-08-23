@@ -50,7 +50,7 @@
             textDisplay = new TextBox();
             textEquation = new TextBox();
             btnSettings = new Button();
-            textBox3 = new TextBox();
+            textHistory = new TextBox();
             label1 = new Label();
             SuspendLayout();
             // 
@@ -312,13 +312,15 @@
             btnSettings.UseVisualStyleBackColor = true;
             btnSettings.Click += btnSettings_Click;
             // 
-            // textBox3
+            // textHistory
             // 
-            textBox3.Location = new Point(243, 36);
-            textBox3.Multiline = true;
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(100, 302);
-            textBox3.TabIndex = 22;
+            textHistory.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            textHistory.Location = new Point(231, 36);
+            textHistory.Multiline = true;
+            textHistory.Name = "textHistory";
+            textHistory.Size = new Size(112, 302);
+            textHistory.TabIndex = 22;
+            textHistory.TextChanged += textHistory_TextChanged;
             // 
             // label1
             // 
@@ -339,7 +341,7 @@
             BackColor = SystemColors.ActiveCaptionText;
             ClientSize = new Size(355, 352);
             Controls.Add(label1);
-            Controls.Add(textBox3);
+            Controls.Add(textHistory);
             Controls.Add(btnSettings);
             Controls.Add(textEquation);
             Controls.Add(textDisplay);
@@ -393,7 +395,7 @@
         private TextBox textDisplay;
         private TextBox textEquation;
         private Button btnSettings;
-        private TextBox textBox3;
+        private TextBox textHistory;
         private Label label1;
     }
 }
